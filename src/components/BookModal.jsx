@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 
 const ENDPOINT = "https://striveschool-api.herokuapp.com/api/comments/";
-const TOKEN =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YjExMjkyYWVlNWEwMTAwMTU0NTcxMTMiLCJpYXQiOjE3OTYyODY3NjIsImV4cCI6MTc5NzQ5NjM2Mn0.UqjfK86UOk0LsGWjPmpSbb-yh7cI9IRDdkht8sMnGNo";
-
+const TOKEN = import.meta.env.VITE_API_TOKEN;
 const HEADERS = {
   "Content-Type": "application/json",
   Authorization: `Bearer ${TOKEN}`,
