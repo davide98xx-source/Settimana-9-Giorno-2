@@ -1,11 +1,13 @@
 import { useState } from "react";
 import books from "../data/Book.json";
 import BookCard from "./BookCard";
+import BookModal from "./BookModal";
 
 function BookList() {
   const [ordine, setOrdine] = useState("alfabetico");
   const [ricerca, setRicerca] = useState("");
   const [fascia, setFascia] = useState("tutti");
+  const [libroSelezionato, setLibroSelezionato] = useState(null);
 
   const libriFiltrati = books
     .filter((book) => book.title.toLowerCase().includes(ricerca.toLowerCase()))
@@ -85,10 +87,14 @@ function BookList() {
       <div className="row g-4">
         {libriOrdinati.map((book) => (
           <div key={book.asin} className="col-12 col-sm-6 col-md-4 col-lg-3">
-            <BookCard book={book} />
+            <BookCard book={book} onSelect={setLibroSelezionato} />
           </div>
         ))}
       </div>
+
+      {libroSelezionato && (
+        <BookModal book={libroSelezionato} onClose={() => setLibroSelezionato(null)} />
+      )}
     </div>
   );
 }
